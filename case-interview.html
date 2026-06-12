@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ケース面接対策</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f0f1a;
+      min-height: 100vh;
+      color: #e0e0e0;
+      padding: 20px 16px 40px;
+    }
+
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 { font-size: 1.6rem; color: #fff; }
+    header p { color: #888; font-size: 0.85rem; margin-top: 4px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px 4px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255,255,255,0.07);
+      color: #aaa;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active { background: #4f46e5; color: white; font-weight: bold; }
+
+    .page { display: none; max-width: 640px; margin: 0 auto; }
+    .page.active { display: block; }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .card-label {
+      font-size: 0.72rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .question-text { font-size: 1.05rem; line-height: 1.75; color: #fff; }
+
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .badge-cat { background: #4f46e5; color: white; }
+    .badge-diff-easy { background: #10b981; color: white; }
+    .badge-diff-med { background: #f59e0b; color: #111; }
+    .badge-diff-hard { background: #ef4444; color: white; }
+
+    .timer-display {
+      font-size: 2.8rem;
+      font-weight: bold;
+      text-align: center;
+      color: #7ee8a2;
+      margin: 8px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-display.warning { color: #f59e0b; }
+    .timer-display.danger { color: #ef4444; }
+
+    .select-time { display: flex; gap: 8px; margin-bottom: 12px; }
+
+    .time-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: #aaa;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .time-btn.selected { background: rgba(79,70,229,0.3); border-color: #4f46e5; color: white; }
+
+    .timer-controls { display: flex; gap: 8px; margin-top: 10px; }
+
+    .btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.85; }
+    .btn-primary { background: #4f46e5; color: white; }
+    .btn-secondary { background: rgba(255,255,255,0.1); color: #ddd; }
+    .btn-danger { background: #ef4444; color: white; }
+
+    .framework-item {
+      padding: 10px 14px;
+      background: rgba(79,70,229,0.15);
+      border-left: 3px solid #4f46e5;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 8px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .framework-title { font-weight: bold; color: #a5b4fc; margin-bottom: 3px; }
+
+    /* フェルミ解説 */
+    .fermi-step {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.87rem;
+      line-height: 1.55;
+    }
+
+    .fermi-step:last-child { border-bottom: none; }
+
+    .step-num {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #4f46e5;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .step-content .step-title { font-weight: bold; color: #a5b4fc; margin-bottom: 2px; }
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      color: #e0e0e0;
+      font-size: 0.92rem;
+      padding: 12px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .eval-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #7c3aed, #4f46e5);
+      color: white;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      background: #10b981;
+      color: white;
+      font-size: 0.92rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* 評価結果 */
+    .eval-result { margin-top: 14px; display: none; }
+
+    .score-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .score-bar-label { font-size: 0.82rem; color: #aaa; min-width: 80px; }
+
+    .score-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+
+    .score-value { font-size: 0.82rem; font-weight: bold; min-width: 30px; text-align: right; }
+
+    .eval-comment {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      font-size: 0.87rem;
+      line-height: 1.65;
+      color: #ccc;
+    }
+
+    .eval-comment strong { color: #a5b4fc; }
+
+    .total-score {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .total-label { text-align: center; font-size: 0.82rem; color: #888; margin-bottom: 16px; }
+
+    /* 新問題ボタン */
+    .new-question-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #4f46e5, #7c3aed);
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    /* カテゴリフィルター */
+    .filter-wrap {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: #aaa;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active { background: rgba(79,70,229,0.35); border-color: #4f46e5; color: white; }
+
+    /* 記録ページ */
+    .record-item {
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .record-q { font-size: 0.82rem; color: #a5b4fc; margin-bottom: 6px; }
+    .record-a { font-size: 0.88rem; color: #ddd; white-space: pre-wrap; line-height: 1.5; }
+    .record-meta { font-size: 0.73rem; color: #555; margin-top: 8px; }
+
+    .empty-state { text-align: center; color: #555; padding: 40px 0; }
+
+    /* フレームワーク解説ページ */
+    .fw-section { margin-bottom: 28px; }
+    .fw-section h2 { font-size: 1rem; color: #a5b4fc; margin-bottom: 10px; border-left: 3px solid #4f46e5; padding-left: 10px; }
+    .fw-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+    .fw-card h3 { font-size: 0.95rem; color: #fff; margin-bottom: 6px; }
+    .fw-card p { font-size: 0.85rem; color: #aaa; line-height: 1.6; }
+    .fw-card .fw-example { margin-top: 8px; font-size: 0.82rem; color: #7ee8a2; background: rgba(126,232,162,0.08); padding: 8px 10px; border-radius: 8px; }
+
+    .clear-btn {
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(239,68,68,0.2);
+      color: #f87171;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📊 ケース面接対策</h1>
+  <p>コンサル・BIG4向け 本格トレーニング</p>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="showPage('practice', this)">練習</button>
+  <button class="tab" onclick="showPage('frameworks', this)">解説</button>
+  <button class="tab" onclick="showPage('records', this)">記録</button>
+</div>
+
+<!-- ===== 練習ページ ===== -->
+<div class="page active" id="page-practice">
+
+  <div class="filter-wrap" id="cat-filters"></div>
+
+  <button class="new-question-btn" onclick="newQuestion()">🎲 新しい問題を出す</button>
+
+  <div class="card">
+    <div class="card-label">問題</div>
+    <div class="badges">
+      <span class="badge badge-cat" id="q-category">-</span>
+      <span class="badge" id="q-diff">-</span>
+    </div>
+    <div class="question-text" id="q-text">上のボタンを押して問題を表示してください</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">タイマー</div>
+    <div class="select-time">
+      <button class="time-btn selected" onclick="setTime(this, 180)">3分</button>
+      <button class="time-btn" onclick="setTime(this, 300)">5分</button>
+      <button class="time-btn" onclick="setTime(this, 600)">10分</button>
+      <button class="time-btn" onclick="setTime(this, 900)">15分</button>
+    </div>
+    <div class="timer-display" id="timer-display">3:00</div>
+    <div class="timer-controls">
+      <button class="btn btn-primary" onclick="startTimer()">▶ スタート</button>
+      <button class="btn btn-secondary" onclick="pauseTimer()">⏸ 停止</button>
+      <button class="btn btn-danger" onclick="resetTimer()">↺ リセット</button>
+    </div>
+  </div>
+
+  <div class="card" id="framework-card">
+    <div class="card-label">フレームワークヒント</div>
+    <div id="frameworks"></div>
+  </div>
+
+  <div class="card" id="fermi-card" style="display:none">
+    <div class="card-label">フェルミ推論 ステップ解説</div>
+    <div id="fermi-steps"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">あなたの回答メモ</div>
+    <textarea id="answer-memo" placeholder="考えたことをメモしてください...&#10;&#10;例）&#10;・まず問題を〇〇と定義する&#10;・仮定：人口1.2億人、うち成人比率80%&#10;・計算：〇〇×〇〇＝〇〇円"></textarea>
+    <button class="eval-btn" onclick="evaluate()">🤖 AIで回答を自動評価する</button>
+    <button class="save-btn" onclick="saveRecord()">💾 回答を記録する</button>
+
+    <div class="eval-result" id="eval-result">
+      <div class="card-label" style="margin-top:14px">評価結果</div>
+      <div class="total-score" id="eval-total"></div>
+      <div class="total-label" id="eval-rank"></div>
+      <div id="eval-bars"></div>
+      <div class="eval-comment" id="eval-comment"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== 解説ページ ===== -->
+<div class="page" id="page-frameworks">
+
+  <div class="fw-section">
+    <h2>フェルミ推論の進め方</h2>
+    <div class="fw-card">
+      <h3>📐 基本の5ステップ</h3>
+      <p>① <strong>問題を定義する</strong> — 何を求めるのか明確に<br>
+         ② <strong>分解する</strong> — 大きな数を掛け算に分解<br>
+         ③ <strong>仮定を置く</strong> — 根拠のある数字を仮定<br>
+         ④ <strong>計算する</strong> — 概算でよい（オーダーが合えばOK）<br>
+         ⑤ <strong>サニティチェック</strong> — 答えが現実的か確認</p>
+      <div class="fw-example">例：日本のコンビニ市場 = 店舗数(5.5万) × 日次売上(50万) × 365日 ≒ 10兆円</div>
+    </div>
+    <div class="fw-card">
+      <h3>💡 使える仮定数値（暗記推奨）</h3>
+      <p>日本人口：1.2億人 / 東京都人口：1,400万人<br>
+         平均寿命：85歳 / 成人比率：80%<br>
+         世帯数：5,400万世帯 / 平均世帯人数：2.3人<br>
+         コンビニ数：5.5万店 / 1日の流通人口（首都圏）：500万人<br>
+         会社員平均年収：450万円 / 最低賃金（全国平均）：1,000円/h</p>
+    </div>
+  </div>
+
+  <div class="fw-section">
+    <h2>ケース面接の定番フレームワーク</h2>
+
+    <div class="fw-card">
+      <h3>3C分析</h3>
+      <p>Customer（顧客）/ Competitor（競合）/ Company（自社）の3軸で戦略を整理する。</p>
+      <div class="fw-example">新規事業検討・市場参入可否・競合比較などで使う</div>
+    </div>
+
+    <div class="fw-card">
+      <h3>売上分解ツリー</h3>
+      <p>売上 = 客数 × 客単価<br>
+      客数 = 新規客 + リピート客<br>
+      客単価 = 購入点数 × 単価</p>
+      <div class="fw-example">売上改善・原因分析のときに必ず使う基本分解</div>
+    </div>
+
+    <div class="fw-card">
+      <h3>4P分析</h3>
+      <p>Product（製品）/ Price（価格）/ Place（流通）/ Promotion（販促）で施策を整理する。</p>
+      <div class="fw-example">マーケティング戦略・売上改善の打ち手を考えるときに使う</div>
+    </div>
+
+    <div class="fw-card">
+      <h3>アンゾフマトリクス</h3>
+      <p>既存製品×既存市場（市場浸透）/ 新製品×既存市場（製品開発）/ 既存製品×新市場（市場開発）/ 新製品×新市場（多角化）</p>
+      <div class="fw-example">成長戦略を考えるときに方向性を整理するために使う</div>
+    </div>
+
+    <div class="fw-card">
+      <h3>バリューチェーン分析</h3>
+      <p>調達→製造→物流→販売→サービスの流れで、コストや価値の源泉を分析する。</p>
+      <div class="fw-example">コスト削減・競合優位性の分析に使う</div>
+    </div>
+
+    <div class="fw-card">
+      <h3>ファネル分析</h3>
+      <p>認知→興味→検討→購入→継続の各ステップで離脱率を分析する。</p>
+      <div class="fw-example">EC・マーケティング施策の改善ポイントを絞るときに使う</div>
+    </div>
+
+    <div class="fw-card">
+      <h3>MECE（ミーシー）</h3>
+      <p>Mutually Exclusive（重複なし）Collectively Exhaustive（漏れなし）。分解・整理のときに常に意識する考え方。</p>
+      <div class="fw-example">「顧客を年齢・性別・地域で分ける」など漏れ・ダブりのない分類</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== 記録ページ ===== -->
+<div class="page" id="page-records">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <span style="font-size:0.88rem; color:#888;" id="record-count"></span>
+    <button class="clear-btn" onclick="clearRecords()">全削除</button>
+  </div>
+  <div id="records-list"></div>
+</div>
+
+<script>
+// ===== 問題データ =====
+const QUESTIONS = [
+  // 市場規模推定
+  { category:"市場規模推定", diff:"easy", text:"日本国内のコンビニの年間市場規模を推定してください。",
+    frameworks:[{title:"店舗ベース",desc:"店舗数(5.5万) × 日次売上(50万円) × 365日"},{title:"人口ベース",desc:"人口 × 利用頻度 × 平均単価"}],
+    fermi:[{t:"人口・利用頻度を仮定",d:"1.2億人のうち成人(80%)が平均週4回利用と仮定"},{t:"客単価を仮定",d:"1回あたり平均600円"},{t:"計算",d:"1.2億×0.8×4回/週×52週×600円 ≒ 12兆円"},{t:"サニティチェック",d:"業界発表値は約11兆円なので概ね正しい"}]},
+
+  { category:"市場規模推定", diff:"easy", text:"東京都内にある美容院の数を推定してください。",
+    frameworks:[{title:"需要側",desc:"東京人口 ÷ (1美容院が1日対応できる客数 × 稼働日数)"},{title:"面積・密度",desc:"東京の面積 × 1km²あたりの美容院数"}],
+    fermi:[{t:"東京人口・カット頻度",d:"1,400万人が平均2ヶ月に1回カット"},{t:"1店舗の処理能力",d:"1日8人対応・月25日稼働=月200人/店"},{t:"計算",d:"1,400万人÷2ヶ月=月700万人のカット需要 ÷ 200人/店 ≒ 35,000店"},{t:"サニティチェック",d:"実際は約25,000店。オーダーは合っている"}]},
+
+  { category:"市場規模推定", diff:"med", text:"日本のスマートフォン市場の年間規模（金額）を推定してください。",
+    frameworks:[{title:"台数×単価",desc:"年間販売台数 × 平均単価"},{title:"買い替えサイクル",desc:"スマホ保有者数 ÷ 平均買い替え年数 × 単価"}],
+    fermi:[{t:"スマホ保有者数",d:"1.2億人のうち15〜70歳(75%)が保有 ≒ 9,000万人"},{t:"買い替えサイクル",d:"平均2.5年に1回買い替え"},{t:"年間販売台数",d:"9,000万 ÷ 2.5 = 3,600万台/年"},{t:"平均単価",d:"iPhone(60%)：12万円、Android(40%)：6万円 → 平均9.6万円"},{t:"計算",d:"3,600万台 × 9.6万円 ≒ 3.5兆円"}]},
+
+  { category:"市場規模推定", diff:"med", text:"日本国内のタクシー市場の年間売上を推定してください。",
+    frameworks:[{title:"台数ベース",desc:"タクシー台数 × 稼働率 × 1日の売上"},{title:"需要ベース",desc:"タクシー利用人口 × 利用頻度 × 平均料金"}],
+    fermi:[{t:"タクシー台数",d:"全国で約25万台と仮定"},{t:"1台あたり日次売上",d:"1日12時間稼働・平均時速20km・2km/件・1件1,000円 → 6,000円/h × 12h ≒ 3万円/日"},{t:"計算",d:"25万台 × 3万円/日 × 300日(稼働日) ≒ 2.25兆円"}]},
+
+  { category:"市場規模推定", diff:"hard", text:"日本国内の「シニア向けデジタルサービス」市場の規模を推定してください。",
+    frameworks:[{title:"対象人口",desc:"65歳以上の人口 × スマホ普及率 × サービス利用率"},{title:"ARPU",desc:"ユーザー数 × 月額平均課金額 × 12ヶ月"}],
+    fermi:[{t:"65歳以上の人口",d:"1.2億人 × 30% = 3,600万人"},{t:"スマホ普及率",d:"65歳以上の50%がスマホを保有 → 1,800万人"},{t:"有料サービス利用率",d:"そのうち20%が何らかの有料サービスを利用 → 360万人"},{t:"ARPU",d:"月平均500円のサービスを利用と仮定"},{t:"計算",d:"360万人 × 500円 × 12ヶ月 ≒ 2,160億円"}]},
+
+  { category:"市場規模推定", diff:"hard", text:"日本のペット市場の年間規模を推定してください。",
+    frameworks:[{title:"飼育頭数ベース",desc:"犬猫の飼育頭数 × 年間1頭あたりの支出"},{title:"世帯ベース",desc:"ペット飼育世帯数 × 年間支出"}],
+    fermi:[{t:"ペット飼育世帯",d:"5,400万世帯のうち約20%がペットを飼育 → 1,080万世帯"},{t:"1世帯あたりの年間支出",d:"フード・医療・グッズ等で年30万円と仮定"},{t:"計算",d:"1,080万世帯 × 30万円 ≒ 3.2兆円"},{t:"サニティチェック",d:"業界発表値は約4.5兆円。大きい場合は医療費や高級化を考慮"}]},
+
+  // 売上改善
+  { category:"売上改善", diff:"easy", text:"あるカフェチェーンの売上が前年比20%減少しています。原因と対策を提案してください。",
+    frameworks:[{title:"売上分解",desc:"売上 = 客数 × 客単価。どちらが落ちているか特定"},{title:"4P分析",desc:"Product/Price/Place/Promotionで課題を整理"}],
+    fermi:[]},
+
+  { category:"売上改善", diff:"med", text:"大手百貨店のECサイトのコンバージョン率（購入率）を改善するには何をすべきか提案してください。",
+    frameworks:[{title:"ファネル分析",desc:"流入→閲覧→カート→購入の各離脱率を確認"},{title:"ユーザー障壁",desc:"認知・信頼・利便性・価格の観点で障壁を特定"}],
+    fermi:[]},
+
+  { category:"売上改善", diff:"med", text:"地方のスーパーマーケットが都市部の競合に対抗するための戦略を提案してください。",
+    frameworks:[{title:"3C分析",desc:"地域顧客のニーズ・競合の強み弱み・自社のリソースを整理"},{title:"差別化戦略",desc:"コスト・品質・地域密着の3軸で差別化の方向性を検討"}],
+    fermi:[]},
+
+  { category:"売上改善", diff:"hard", text:"月額サブスクサービスの解約率（チャーン率）が月2%から月4%に上昇しました。原因と対策を提案してください。",
+    frameworks:[{title:"チャーン分解",desc:"自発解約 vs 強制解約（支払い失敗）に分けて原因を特定"},{title:"カスタマーサクセス",desc:"オンボーディング・活用度・サポート品質の各フェーズで原因を探る"}],
+    fermi:[]},
+
+  // 新規事業
+  { category:"新規事業", diff:"med", text:"大手食品メーカーがフィットネスアプリ市場に参入すべきか検討してください。",
+    frameworks:[{title:"3C分析",desc:"市場ニーズ・競合状況・自社の強みを整理"},{title:"市場の魅力度",desc:"規模・成長率・参入障壁・収益性で評価"}],
+    fermi:[]},
+
+  { category:"新規事業", diff:"med", text:"地方銀行がフィンテックスタートアップと提携する場合のメリット・リスクを整理してください。",
+    frameworks:[{title:"メリット整理",desc:"顧客獲得・コスト削減・デジタル化・新サービスの観点"},{title:"リスク整理",desc:"セキュリティ・規制・ブランド・依存度リスク"}],
+    fermi:[]},
+
+  { category:"新規事業", diff:"hard", text:"大手自動車メーカーが「移動のサブスクリプションサービス」を新規事業として立ち上げることを検討しています。参入可否と戦略を提案してください。",
+    frameworks:[{title:"アンゾフマトリクス",desc:"既存/新規 × 市場/製品の4象限で方向性を確認"},{title:"バリューチェーン",desc:"移動サービスのどのレイヤーで価値を提供するか整理"}],
+    fermi:[]},
+
+  // コスト削減
+  { category:"コスト削減", diff:"med", text:"製造業A社の原価率が業界平均より10%高い。コスト削減のアプローチを提案してください。",
+    frameworks:[{title:"コスト分解",desc:"材料費・労務費・製造間接費に分けて大きい項目を特定"},{title:"バリューチェーン",desc:"調達→製造→物流の各ステップでムダを探す"}],
+    fermi:[]},
+
+  { category:"コスト削減", diff:"hard", text:"人件費が総コストの60%を占める病院が、医療の質を下げずにコストを削減するには何をすべきか？",
+    frameworks:[{title:"人件費分解",desc:"職種別（医師・看護師・事務）に分けて削減余地を探る"},{title:"業務効率化",desc:"自動化・外注・シフト最適化で人件費を下げる方法を検討"}],
+    fermi:[]},
+
+  // 戦略立案
+  { category:"戦略立案", diff:"med", text:"国内シェア1位の宅配便会社が2030年に向けた成長戦略を策定してください。",
+    frameworks:[{title:"アンゾフマトリクス",desc:"既存/新規 × 市場/製品で成長の方向性を検討"},{title:"PEST分析",desc:"政治・経済・社会・技術の外部環境変化を把握"}],
+    fermi:[]},
+
+  { category:"戦略立案", diff:"hard", text:"日本の大手航空会社がLCC（格安航空）市場への参入を検討しています。参入すべきか？",
+    frameworks:[{title:"5フォース分析",desc:"競合・新規参入・代替品・買い手・売り手の圧力を分析"},{title:"カニバリゼーション",desc:"既存の本体ブランドへの影響（顧客の取り合い）を評価"}],
+    fermi:[]},
+
+  { category:"戦略立案", diff:"hard", text:"日本の少子化が進む中、大手学習塾チェーンが今後10年間の生き残り戦略を立案してください。",
+    frameworks:[{title:"市場縮小への対応",desc:"既存市場縮小 vs 新市場開拓（社会人教育・海外）の選択"},{title:"3C分析",desc:"顧客ニーズの変化・競合（オンライン塾）の台頭・自社強み"}],
+    fermi:[]},
+
+  { category:"戦略立案", diff:"med", text:"老舗の印刷会社がデジタル化の波の中で生き残るための事業転換を提案してください。",
+    frameworks:[{title:"コアコンピタンス",desc:"印刷技術・顧客基盤・品質管理など自社の強みを棚卸し"},{title:"アンゾフ",desc:"印刷×新用途（包材・電子基板）や印刷×DX支援で新展開を検討"}],
+    fermi:[]},
+];
+
+const CATEGORIES = [...new Set(QUESTIONS.map(q => q.category))];
+
+// 評価キーワード
+const EVAL_KEYWORDS = {
+  structure: ["まず","①","②","③","分解","整理","ステップ","観点","軸","フレーム","分けると","定義","構造"],
+  number: ["万","億","兆","%","円","人","台","件","回","倍","割","率","平均"],
+  logic: ["なぜなら","理由","よって","したがって","つまり","仮定","前提","根拠","なぜ","考える","ため"],
+  mece: ["漏れ","重複","MECE","全体","網羅","一方","他方","また","さらに","加えて"],
+};
+
+let currentQuestion = null;
+let timerSeconds = 180;
+let timerInterval = null;
+let timerRunning = false;
+let selectedCategory = "all";
+
+// ===== ページ切替 =====
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (name === 'records') loadRecords();
+}
+
+// ===== カテゴリフィルター =====
+function buildFilters() {
+  const wrap = document.getElementById('cat-filters');
+  const all = document.createElement('button');
+  all.className = 'filter-btn active';
+  all.textContent = 'すべて';
+  all.onclick = () => setFilter('all', all);
+  wrap.appendChild(all);
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.textContent = cat;
+    btn.onclick = () => setFilter(cat, btn);
+    wrap.appendChild(btn);
+  });
+}
+
+function setFilter(cat, btn) {
+  selectedCategory = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ===== 問題出題 =====
+function newQuestion() {
+  let pool = selectedCategory === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.category === selectedCategory);
+  const q = pool[Math.floor(Math.random() * pool.length)];
+  currentQuestion = q;
+
+  document.getElementById('q-category').textContent = q.category;
+  const diffEl = document.getElementById('q-diff');
+  const diffMap = { easy: ['初級', 'badge-diff-easy'], med: ['中級', 'badge-diff-med'], hard: ['上級', 'badge-diff-hard'] };
+  diffEl.textContent = diffMap[q.diff][0];
+  diffEl.className = 'badge ' + diffMap[q.diff][1];
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('answer-memo').value = '';
+  document.getElementById('eval-result').style.display = 'none';
+  resetTimer();
+
+  // フレームワーク
+  document.getElementById('frameworks').innerHTML = q.frameworks.map(f =>
+    `<div class="framework-item"><div class="framework-title">${f.title}</div>${f.desc}</div>`
+  ).join('');
+
+  // フェルミ解説
+  const fermiCard = document.getElementById('fermi-card');
+  if (q.fermi && q.fermi.length > 0) {
+    document.getElementById('fermi-steps').innerHTML = q.fermi.map((s, i) =>
+      `<div class="fermi-step"><div class="step-num">${i+1}</div><div class="step-content"><div class="step-title">${s.t}</div>${s.d}</div></div>`
+    ).join('');
+    fermiCard.style.display = 'block';
+  } else {
+    fermiCard.style.display = 'none';
+  }
+}
+
+// ===== タイマー =====
+function setTime(btn, sec) {
+  document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = sec;
+  updateTimerDisplay(timerSeconds);
+}
+
+function updateTimerDisplay(s) {
+  const el = document.getElementById('timer-display');
+  const m = Math.floor(s / 60), sec = s % 60;
+  el.textContent = `${m}:${sec.toString().padStart(2,'0')}`;
+  el.className = 'timer-display' + (s <= 30 ? ' danger' : s <= 60 ? ' warning' : '');
+}
+
+function startTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    updateTimerDisplay(timerSeconds);
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      alert('⏰ 時間切れです！');
+    }
+  }, 1000);
+}
+
+function pauseTimer() { clearInterval(timerInterval); timerRunning = false; }
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  const sel = document.querySelector('.time-btn.selected');
+  timerSeconds = sel ? parseInt(sel.textContent) * 60 : 180;
+  const timeMap = { '3分':180, '5分':300, '10分':600, '15分':900 };
+  if (sel) timerSeconds = timeMap[sel.textContent] || 180;
+  updateTimerDisplay(timerSeconds);
+}
+
+// ===== 自動評価 =====
+function evaluate() {
+  const memo = document.getElementById('answer-memo').value.trim();
+  if (!memo) { alert('先に回答を入力してください'); return; }
+
+  const len = memo.length;
+
+  // --- 構造化スコア ---
+  // 番号・箇条書き・見出しがあるか
+  const hasNumbers = /[①②③④⑤]|[1-9][.．、）)]\s*\S|・\s*\S|[-−]\s*\S/.test(memo);
+  const hasHeadings = /【.+】|■|◆|▼|〈.+〉|「.+」/.test(memo);
+  const hasStepWords = /(まず|次に|最後に|第一に|第二に|はじめに|続いて|そして)/.test(memo);
+  const hasAxisWords = /(観点|軸|視点|側面|面から|として|という点|に分け)/.test(memo);
+  let structure = 30; // ベーススコア
+  if (hasNumbers) structure += 25;
+  if (hasHeadings) structure += 20;
+  if (hasStepWords) structure += 15;
+  if (hasAxisWords) structure += 15;
+  if (len > 200) structure += 10;
+  structure = Math.min(100, structure);
+
+  // --- 数値活用スコア ---
+  const numMatches = memo.match(/\d+(\.\d+)?[\s]*(万|億|兆|人|円|本|台|件|店|回|%|％|倍|割|kg|km|年|ヶ月|時間|分)/g) || [];
+  const hasCalc = /[×÷+\-＋×÷]|\d\s*[×x]\s*\d|[=＝]/.test(memo);
+  const hasAssumption = /(仮定|と仮置き|とすると|と想定|と仮に|とした場合|推定すると)/.test(memo);
+  let number = 20;
+  number += Math.min(40, numMatches.length * 12);
+  if (hasCalc) number += 20;
+  if (hasAssumption) number += 20;
+  number = Math.min(100, number);
+
+  // --- 論理性スコア ---
+  const hasCause = /(なぜなら|理由は|原因は|背景には|〜ため|〜から|〜によって)/.test(memo);
+  const hasConclusion = /(よって|したがって|つまり|結論として|以上より|まとめると|提案として)/.test(memo);
+  const hasHypothesis = /(仮説|考えられる|可能性|〜と思われる|〜ではないか|推測)/.test(memo);
+  const hasProblem = /(問題は|課題は|ポイントは|鍵は|重要なのは)/.test(memo);
+  let logic = 25;
+  if (hasCause) logic += 20;
+  if (hasConclusion) logic += 20;
+  if (hasHypothesis) logic += 15;
+  if (hasProblem) logic += 20;
+  logic = Math.min(100, logic);
+
+  // --- MECE・網羅性スコア ---
+  const hasBothSide = /(一方|他方|また|さらに|加えて|それに対し|反面|ただし)/.test(memo);
+  const hasCoverage = /(全体|網羅|すべて|〜のみならず|両面|複数|いくつか)/.test(memo);
+  const hasCompare = /(比較|対比|vs|versus|差は|違いは|共通点)/.test(memo);
+  const hasMultiAxes = (memo.match(/(観点|軸|側面|視点)/g) || []).length >= 2;
+  let mece = 20;
+  if (hasBothSide) mece += 25;
+  if (hasCoverage) mece += 20;
+  if (hasCompare) mece += 15;
+  if (hasMultiAxes) mece += 20;
+  mece = Math.min(100, mece);
+
+  const scores = { structure, number, logic, mece };
+  const avg = Math.round((structure + number + logic + mece) / 4);
+
+  const ranks = [
+    [85, '🏆 Excellent — 面接官を唸らせるレベル', '#10b981'],
+    [70, '✅ Good — しっかりした回答です', '#7ee8a2'],
+    [50, '📈 Fair — もう少し肉付けしてみよう', '#f59e0b'],
+    [0,  '📝 Keep going — ポイントを押さえて練習しよう', '#ef4444'],
+  ];
+  const [, rankLabel, rankColor] = ranks.find(([t]) => avg >= t);
+
+  // コメント生成
+  const comments = [];
+  if (structure < 55) comments.push('<strong>構造化：</strong>「まず〜、次に〜」や番号（①②③）、【見出し】を使って整理すると一気に読みやすくなります。');
+  if (number < 45) comments.push('<strong>数値活用：</strong>「人口1.2億人」「市場規模10兆円」など具体的な数字と計算式を入れると説得力が増します。');
+  if (logic < 50) comments.push('<strong>論理性：</strong>「なぜなら〜」「よって〜」など原因と結論を明示しましょう。仮説→検証の流れを意識して。');
+  if (mece < 45) comments.push('<strong>MECE：</strong>「一方で〜」「また〜」など複数の視点を示す言葉を入れ、漏れなく分析していることを伝えましょう。');
+  if (comments.length === 0) comments.push('全軸で高得点！構造化・数値・論理・網羅性すべてバランスよく書けています。本番でも自信を持って！');
+
+  // 表示
+  const result = document.getElementById('eval-result');
+  result.style.display = 'block';
+  document.getElementById('eval-total').style.color = rankColor;
+  document.getElementById('eval-total').textContent = `${avg}点 / 100点`;
+  document.getElementById('eval-rank').textContent = rankLabel;
+
+  const barLabels = { structure:'構造化', number:'数値活用', logic:'論理性', mece:'MECE' };
+  const barColors = { structure:'#4f46e5', number:'#10b981', logic:'#f59e0b', mece:'#7c3aed' };
+  document.getElementById('eval-bars').innerHTML = Object.entries(scores).map(([k, v]) =>
+    `<div class="score-bar-wrap">
+      <span class="score-bar-label">${barLabels[k]}</span>
+      <div class="score-bar-bg"><div class="score-bar-fill" style="width:${v}%;background:${barColors[k]}"></div></div>
+      <span class="score-value" style="color:${barColors[k]}">${v}</span>
+    </div>`
+  ).join('');
+
+  document.getElementById('eval-comment').innerHTML = comments.join('<br><br>');
+  result.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== 記録 =====
+function saveRecord() {
+  if (!currentQuestion) { alert('先に問題を表示してください'); return; }
+  const memo = document.getElementById('answer-memo').value.trim();
+  if (!memo) { alert('回答を入力してください'); return; }
+
+  const records = JSON.parse(localStorage.getItem('case_records') || '[]');
+  records.unshift({ question: currentQuestion.text, category: currentQuestion.category, answer: memo, date: new Date().toLocaleString('ja-JP') });
+  localStorage.setItem('case_records', JSON.stringify(records));
+  alert('✅ 記録しました！');
+}
+
+function loadRecords() {
+  const records = JSON.parse(localStorage.getItem('case_records') || '[]');
+  document.getElementById('record-count').textContent = `${records.length}件の記録`;
+  const list = document.getElementById('records-list');
+  if (records.length === 0) {
+    list.innerHTML = '<div class="empty-state">まだ記録がありません<br>練習して回答を保存してみましょう</div>';
+    return;
+  }
+  list.innerHTML = records.map(r =>
+    `<div class="record-item">
+      <div class="record-q">【${r.category}】${r.question}</div>
+      <div class="record-a">${r.answer}</div>
+      <div class="record-meta">${r.date}</div>
+    </div>`
+  ).join('');
+}
+
+function clearRecords() {
+  if (confirm('全ての記録を削除しますか？')) {
+    localStorage.removeItem('case_records');
+    loadRecords();
+  }
+}
+
+// 初期化
+buildFilters();
+updateTimerDisplay(timerSeconds);
+</script>
+</body>
+</html>
